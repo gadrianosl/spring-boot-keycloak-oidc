@@ -1,0 +1,29 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: spring-boot-keycloak-oidc
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            provider: keycloak
+            client-id: spring-boot-oidc
+            client-secret: dev-client-secret-change-me
+            authorization-grant-type: authorization_code
+            scope:
+              - openid
+              - profile
+              - email
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:8180/realms/demo
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/demo
+
+logging:
+  level:
+    org.springframework.security: INFO
