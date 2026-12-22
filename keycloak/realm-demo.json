@@ -1,0 +1,71 @@
+{
+  "realm": "demo",
+  "enabled": true,
+  "displayName": "Demo OIDC",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "roles": {
+    "realm": [
+      { "name": "user", "description": "Usuário comum" },
+      { "name": "admin", "description": "Administrador da API" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "spring-boot-oidc",
+      "name": "Spring Boot OIDC",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "dev-client-secret-change-me",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:8082/login/oauth2/code/keycloak"
+      ],
+      "webOrigins": ["http://localhost:8082"],
+      "protocolMappers": [
+        {
+          "name": "audience for spring api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "spring-boot-oidc",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "aluno",
+      "enabled": true,
+      "email": "aluno@example.test",
+      "emailVerified": true,
+      "firstName": "Aluno",
+      "lastName": "Demo",
+      "credentials": [
+        { "type": "password", "value": "aluno123", "temporary": false }
+      ],
+      "realmRoles": ["user"]
+    },
+    {
+      "username": "admin",
+      "enabled": true,
+      "email": "admin@example.test",
+      "emailVerified": true,
+      "firstName": "Admin",
+      "lastName": "Demo",
+      "credentials": [
+        { "type": "password", "value": "admin123", "temporary": false }
+      ],
+      "realmRoles": ["user", "admin"]
+    }
+  ]
+}
